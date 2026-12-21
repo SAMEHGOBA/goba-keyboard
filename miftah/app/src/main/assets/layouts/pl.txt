@@ -1,0 +1,11 @@
+id: pl
+name: Polski
+group: Polski
+short: PL
+latin: true
+comma: ,
+period: .
+---
+q w e:ę r t y u i o:ó p
+a:ą s:ś d f g h j k l:ł
+z:źż x c:ć v b n:ń m

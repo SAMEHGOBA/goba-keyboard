@@ -1,0 +1,11 @@
+id: tr-f
+name: Türkçe (F)
+group: Türkçe
+short: TR F
+latin: true
+comma: ,
+period: .
+---
+f g ğ/Ğ ı/I o d r n h p q w x
+u i/İ e a ü/Ü t k m l y ş/Ş
+j ö/Ö v c ç/Ç z s b

@@ -1,0 +1,11 @@
+id: fr
+name: Français (AZERTY)
+group: Français
+short: FR
+latin: true
+comma: ,
+period: .
+---
+a/A:àâæáä z/Z e/E:éèêë r/R t/T y/Y:ÿ u/U:ùûüú i/I:îïíì o/O:ôœöòó p/P
+q/Q s/S:ß d/D f/F g/G h/H j/J k/K l/L m/M
+w/W x/X c/C:ç v/V b/B n/N:ñ

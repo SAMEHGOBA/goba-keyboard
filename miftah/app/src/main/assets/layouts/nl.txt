@@ -1,0 +1,11 @@
+id: nl
+name: Nederlands
+group: Nederlands
+short: NL
+latin: true
+comma: ,
+period: .
+---
+q w e:éëè r t y u:üú i:ïí o:öó p
+a:áä s d f g h j k l
+z x c v b n m

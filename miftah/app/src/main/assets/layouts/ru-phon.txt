@@ -1,0 +1,11 @@
+id: ru-phon
+name: Русский (фонетическая)
+group: Русский
+short: RU ф
+latin: true
+comma: ,
+period: .
+---
+я/Я w/ш e/е:эё r/р t/т y/ы:ьъ u/у:ю i/и o/о p/п
+a/а s/с d/д f/ф g/г h/х j/й k/к l/л
+z/з x/ж c/ц:ч v/в b/б n/н m/м щ/Щ

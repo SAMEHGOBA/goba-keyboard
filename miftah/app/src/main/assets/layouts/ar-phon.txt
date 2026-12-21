@@ -1,0 +1,11 @@
+id: ar-phon
+name: عربي 3 (صوتي: بحرف إنجليزي مشابه)
+group: العربية
+short: ع 3
+latin: false
+comma: ،
+period: .
+---
+q/ق w/و e/ع r/ر t/ت:ط y/ي u/ء i/ى o/ؤ p/پ
+a/ا:أإآ s/س:ص d/د:ضذ f/ف:ڤ g/غ h/ه:حة j/ج:چ k/ك:خگ l/ل
+z/ز:ظ x/خ c/ث:ش v/ڤ b/ب n/ن m/م ئ/ ة/

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launcher name and the name in the keyboard picker: Latin letters only, as Sam asked (v2.15). -->
+    <string name="app_name" translatable="false">Goba Keyboard</string>
+    <string name="ime_name" translatable="false">Goba Keyboard</string>
+</resources>

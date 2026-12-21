@@ -1,0 +1,11 @@
+id: en-azerty
+name: English (AZERTY)
+group: English
+short: EN AZ
+latin: true
+comma: ,
+period: .
+---
+a z e r t y u i o p
+q s d f g h j k l m
+w x c v b n

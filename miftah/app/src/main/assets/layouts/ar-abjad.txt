@@ -1,0 +1,11 @@
+id: ar-abjad
+name: عربي أبجد هوز
+group: العربية
+short: ع أبجد
+latin: false
+comma: ،
+period: .
+---
+ا ب ج د ه و ز ح ط/" ي
+ك/\: ل م// ن س/# ع ف ص ق ر
+ش/@ ت ث خ ذ ض ظ غ ة ء

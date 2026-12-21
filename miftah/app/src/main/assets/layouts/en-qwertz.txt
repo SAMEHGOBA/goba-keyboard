@@ -1,0 +1,11 @@
+id: en-qwertz
+name: English (QWERTZ)
+group: English
+short: EN QZ
+latin: true
+comma: ,
+period: .
+---
+q w e r t z u i o p
+a s d f g h j k l
+y x c v b n m

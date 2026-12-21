@@ -1,0 +1,11 @@
+id: de-qwerty
+name: Deutsch (QWERTY)
+group: Deutsch
+short: DE Q
+latin: true
+comma: ,
+period: .
+---
+q w e:éè r t y u:üú i o:öó p
+a:äá s:ß d f g h j k l
+z x c v b n m

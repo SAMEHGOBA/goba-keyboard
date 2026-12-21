@@ -1,0 +1,11 @@
+id: en
+name: English (QWERTY)
+group: English
+short: EN
+latin: true
+comma: ,
+period: .
+---
+q/Q:1 w/W:2 e/E:éèêë r/R:® t/T:™ y/Y:ý u/U:úùûü i/I:íìîï o/O:óòôöõ p/P:þ
+a/A:áàâäãå s/S:ßš d/D:ð f/F g/G h/H j/J k/K l/L:ł
+z/Z:ž x/X:× c/C:ç v/V b/B n/N:ñ m/M

@@ -1,0 +1,11 @@
+id: tr
+name: Türkçe (Q)
+group: Türkçe
+short: TR
+latin: true
+comma: ,
+period: .
+---
+q/Q w/W e/E r/R t/T y/Y u/U:üû ı/I o/O:ö p/P ğ/Ğ ü/Ü
+a/A:â s/S:ş d/D f/F g/G h/H j/J k/K l/L ş/Ş i/İ
+z/Z x/X c/C:ç v/V b/B n/N m/M ö/Ö ç/Ç

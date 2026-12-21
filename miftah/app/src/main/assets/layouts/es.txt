@@ -1,0 +1,11 @@
+id: es
+name: Español
+group: Español
+short: ES
+latin: true
+comma: ,
+period: .
+---
+q/Q w/W e/E:éèë r/R t/T y/Y u/U:úü i/I:í o/O:ó p/P
+a/A:á s/S d/D f/F g/G h/H j/J k/K l/L ñ/Ñ
+z/Z x/X c/C:ç v/V b/B n/N m/M ¿/¡

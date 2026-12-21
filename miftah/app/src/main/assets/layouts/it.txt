@@ -1,0 +1,11 @@
+id: it
+name: Italiano
+group: Italiano
+short: IT
+latin: true
+comma: ,
+period: .
+---
+q/Q w/W e/E:éè r/R t/T y/Y u/U:ùú i/I:ìí o/O:òó p/P
+a/A:àá s/S d/D f/F g/G h/H j/J k/K l/L
+z/Z x/X c/C v/V b/B n/N m/M

@@ -1,0 +1,3 @@
+# Files whose scan findings are reviewed and accepted.
+# tests/DiagFmtTest.java holds fake secrets on purpose: it tests the app's own log scrubber.
+tests/DiagFmtTest.java

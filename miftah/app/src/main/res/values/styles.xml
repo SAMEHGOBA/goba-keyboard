@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v2.22: Material 3 Expressive. Dark settings screen (default). -->
+    <style name="Theme.Goba" parent="Theme.Material3Expressive.Dark.NoActionBar">
+        <item name="android:windowBackground">#0F1216</item>
+        <item name="android:statusBarColor">#0F766E</item>
+        <item name="android:colorBackground">#0F1216</item>
+        <item name="colorPrimary">#2DD4BF</item>
+        <item name="colorOnPrimary">#04211D</item>
+        <item name="colorPrimaryContainer">#0F766E</item>
+        <item name="colorOnPrimaryContainer">#E6FFFA</item>
+        <item name="colorSecondary">#38BDF8</item>
+        <item name="colorOnSecondary">#00131C</item>
+        <item name="colorSurface">#171B21</item>
+        <item name="colorSurfaceContainer">#1E242C</item>
+        <item name="colorSurfaceContainerHigh">#242B34</item>
+        <item name="colorOnSurface">#ECEFF4</item>
+        <item name="colorOnSurfaceVariant">#9AA4B5</item>
+        <item name="colorOutline">#3A4254</item>
+        <item name="colorOutlineVariant">#2C323E</item>
+    </style>
+    <!-- Light settings screen -->
+    <style name="Theme.Goba.Light" parent="Theme.Material3Expressive.Light.NoActionBar">
+        <item name="android:windowBackground">#F1F4F7</item>
+        <item name="android:statusBarColor">#0F766E</item>
+        <item name="android:colorBackground">#F1F4F7</item>
+        <item name="colorPrimary">#0F766E</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#CFF5EF</item>
+        <item name="colorOnPrimaryContainer">#04211D</item>
+        <item name="colorSecondary">#0369A1</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorSurfaceContainer">#E9ECF1</item>
+        <item name="colorSurfaceContainerHigh">#DFE4EA</item>
+        <item name="colorOnSurface">#1D2430</item>
+        <item name="colorOnSurfaceVariant">#6B7686</item>
+        <item name="colorOutline">#C9D1DE</item>
+        <item name="colorOutlineVariant">#DCE2EA</item>
+    </style>
+</resources>

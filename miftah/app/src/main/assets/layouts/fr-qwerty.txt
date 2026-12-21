@@ -1,0 +1,11 @@
+id: fr-qwerty
+name: Français (QWERTY)
+group: Français
+short: FR Q
+latin: true
+comma: ,
+period: .
+---
+q w e/E:éèêë r t y:ÿ u:ùûü i:îï o:ôœ p
+a:àâæ s d f g h j k l
+z x c:ç v b n m

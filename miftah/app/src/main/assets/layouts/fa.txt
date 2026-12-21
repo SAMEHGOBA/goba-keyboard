@@ -1,0 +1,11 @@
+id: fa
+name: فارسی
+group: فارسی
+short: FA
+latin: false
+comma: ،
+period: .
+---
+ض ص ث ق ف غ ع ه خ ح ج چ
+ش س ی ب ل ا ت ن م ک گ
+ظ ط ز ر ذ د پ و ژ
