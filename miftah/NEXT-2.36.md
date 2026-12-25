@@ -167,3 +167,53 @@ smaller than the rest. That is part of what Sam sees as "small letters".
 - Renders: /downloads/keys-bigger-360dp.png from /tmp/render_big.py; measurements from
   /tmp/measure_letters.py (Noto Naskh Arabic, ±1dp vs the theme font).
 Awaiting main's pick of A / B / C before any code.
+
+## STATUS: 2.38 built and reported (Dec 20 20:31)
+- /downloads/miftah-v2.38.apk, versionCode 49, 7,264,790 bytes,
+  sha256 12cd2080b7defef0c9a2a40709a4baaf91b867504624f53a21d5dfdca4ae4fde
+- source /downloads/miftah-source-238-97bbea1582.zip; render /downloads/keys-2.38-final.png
+- Uniform grid in KeyboardView.layoutKeys: cols = busiest row (AR 11 -> 32.2dp, EN 10 -> 35.4dp),
+  leftover as equal gaps, space spans the rest, arrow row exempt. Shift moved to the bottom row.
+- ar-pc row 1 13 -> 11: ذ and ث on long-press of د and ت, and their shift marks (ّ ُ) moved with them.
+- New pref label_scale (85/100/115/130, default 100) in settings > fonts; glyph only.
+- LayoutCheck test caught the lost ّ and ُ before the build. All three tests pass.
+- Conflict flagged to main: he wrote "12 columns" but also "same numbers as render C" (C is 11
+  columns / 32.2dp). Built what Sam approved; awaiting his word if he truly wanted 12.
+- Incident: the first failed build left the 2.37 APK copied as miftah-v2.38.apk for ~30s; deleted,
+  and the build script now copies only after BUILD SUCCESSFUL.
+
+## Repo images (Dec 22 05:40)
+Repo: https://github.com/SAMEHGOBA/goba-keyboard — same app (com.miftah.keyboard, "Goba Keyboard").
+Three renders in /downloads: repo-1-typing-ar.png (1080x2160), repo-2-settings-letter-size.png
+(1080x1200), repo-3-layout.png (1080x1314), from /tmp/render_repo.py.
+Told main plainly: these are drawn from the build's layout files + the code's own geometry + ThemeDef
+colours, not device screenshots (no emulator). Window chrome is drawn for context and is not the app.
+Declared deviations: no section number «٤)» (no Arabic-Indic digits in the font), font extensions as a
+Latin tag, settings image is a crop of the fonts section, and the «تطوير Sameh Goba» row was left out
+because it carries a real name. No suggestion strip drawn (suggestions come from the user's dictionary
+at runtime). Sample text labelled «نص عيّنة للعرض».
+
+## Export kit delivered (Dec 25 11:59)
+/downloads/export-kit-3971b6b7d6.zip — sha256 3971b6b7d6887dc22272995d7594629cda0ad090019acb24347567628173dde9
+Standalone, no Android import: ExportPolicy, SecretFilter, SettingsBundle, BundleZip, Counts, Json
+(hand-written JSON so the rules are testable on a plain JVM). WARNING-AR.txt has the exact Arabic
+strings. README.md has the integration note; the headline mistake is "every pref except a few".
+Test: /downloads/export-kit/test/ExportKitTest.java, ALL PASS — and it caught that a "Bearer <jwt>"
+value slipped through because the JWT check was anchored at the start; fixed in looksSecret.
+The keyboard still uses its own copy (Backup/Portable/Safe); offered to switch it to the shared kit
+in a later build so there is one source of truth. Nothing rebuilt this round.
+Also flagged: 2.38's export row still says «ملف JSON فيه كل إعداداتك», stale after the allow-list.
+
+## Updater (Dec 25 13:52) — code ready, BLOCKED on a permission decision
+Main's spec: read a bare `versionCode: N` line from the GitHub release body, offer only when strictly
+greater, download, hand off via FileProvider + ACTION_VIEW, never silent.
+Written and tested: updater-staging/ReleaseBody.java + ReleaseBodyTest.java (21 cases, ALL PASS) —
+no line / unparseable / two different numbers / equal or lower all produce silence; a markdown list
+item does not count as a bare line.
+NOT done, deliberately: no manifest change, no build. The updater needs INTERNET plus
+REQUEST_INSTALL_PACKAGES, and the keyboard has zero network permissions; its own privacy row says
+«التطبيق مفيهوش صلاحية إنترنت أصلاً». Sam's call, not main's and not mine.
+Live repo check: v2.38 has one asset goba-keyboard-2.38.apk (7,264,790 bytes) and NO versionCode line,
+so the first updater release must be published fresh.
+Options given to main: (a) both permissions + corrected privacy text in the same build; (b) no
+updater, just a browser link to the releases page.

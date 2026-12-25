@@ -4,6 +4,12 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- v2.27: the monthly backup reminder. No network is used or needed for it. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- v2.39: one GET to api.github.com and one download from github.com, for the update check
+         only. Nothing about the person is sent. See the privacy row in the settings. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- v2.39: so the system installer can be handed the downloaded APK. The app never installs
+         anything itself; the system asks the person. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <queries>

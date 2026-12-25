@@ -1,21 +1,17 @@
-Goba Keyboard (com.miftah.keyboard) - source only, version 2.38 (versionCode 49)
-APK of this source: sha256 12cd2080b7defef0c9a2a40709a4baaf91b867504624f53a21d5dfdca4ae4fde
+Goba Keyboard (com.miftah.keyboard) - source only, version 2.39 (versionCode 50)
+APK of this source: sha256 b5246a14d123af409a08154c93424beeb4f923ca8377f0bb532e9d3ca0d9ffc0
 
-No keystore, no signing key, no passwords inside.
-Build: cd miftah && gradle --no-daemon assembleRelease (signing key held outside this archive)
+2.39 adds the in-app updater and the two permissions it needs:
+  INTERNET                 one GET to api.github.com/repos/SAMEHGOBA/goba-keyboard/releases/latest
+                           and one download from github.com. Nothing about the person is sent.
+  REQUEST_INSTALL_PACKAGES so the system installer can be handed the downloaded APK.
+The privacy text in the app was changed in the same build to say exactly that.
 
-2.38 changes:
-  - uniform key grid: every key is one column; the grid is as wide as the busiest row, the
-    leftover width becomes equal gaps, the space bar spans what is left. Arabic = 11 columns
-    (32.2dp at 360dp), English = 10 (35.4dp). The arrow row keeps its own even split.
-  - ar-pc: ذ and ث left the first row (13 -> 11 keys) and became long-press alternatives on
-    د and ت, together with the shadda and damma that used to sit on them as shift labels.
-  - shift moved from the last letter row to the bottom row.
-  - new setting (letter size) 85/100/115/130%, pref label_scale, default 100: scales the glyph
-    only, never the key; the existing overflow guard still clamps a glyph wider than its key.
+Updater rules (ReleaseBody.java): a bare 'versionCode: N' line only; no line, an unparseable
+value, or two different numbers all mean say nothing; equal or lower means say nothing.
 
-Tests (all pass):
-  tests/LayoutCheck.java  every Arabic letter still reachable; nothing lost vs the 2.37 file
-  tests/PortableTest.java settings allow-list (46 keys allowed, 10 refused)
-  tests/DiagFmtTest.java  diagnostics line shape and path scrubbing
-  tests/geom.py, tests/measure_letters.py  key widths and glyph clamping numbers
+Tests (plain JVM, all pass):
+  tests/ReleaseBodyTest.java  the parsing rules
+  tests/ReleaseInfoTest.java  the whole decision on real-shaped GitHub JSON
+  tests/LiveCheck.java        run it against a live payload: java -cp out LiveCheck live.json 50
+  tests/PortableTest.java, tests/DiagFmtTest.java, tests/LayoutCheck.java

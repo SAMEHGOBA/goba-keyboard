@@ -72,6 +72,7 @@ public class SettingsActivity extends Activity {
         setContentView(sv);
     }
     @Override protected void onResume() { super.onResume(); applyTheme(); render();
+        checkUpdates(false);
         // v2.21: the strip's "اللي اتعلمته" chip opens this screen straight on the learned list
         if (getIntent() != null && getIntent().getBooleanExtra("learned", false)) {
             getIntent().removeExtra("learned");
@@ -267,7 +268,7 @@ public class SettingsActivity extends Activity {
         top.setBackgroundColor(TEAL);
         top.setPadding(dp(20), dp(28), dp(20), dp(18));
         top.addView(text("كيبورد جوبا ⌨", 26, Color.WHITE, true));
-        top.addView(text("لوحة مفاتيح عربية بخصوصية كاملة: مفيش إنترنت ولا أي بيانات بتخرج من جهازك.", 13, Color.parseColor("#CFF5EE"), false));
+        top.addView(text("لوحة مفاتيح عربية بخصوصية كاملة: اللي بتكتبه مش بيخرج من جهازك. النت بتستخدم لحاجة واحدة بس: تشوف لو فيه تحديث.", 13, Color.parseColor("#CFF5EE"), false));
         col.addView(top);
 
         // enable
@@ -392,7 +393,7 @@ public class SettingsActivity extends Activity {
         toggle("إملاء متواصل", "دوسة على 🎤 تشغّل الاستماع ويفضل يكتب لحد ما تدوس تاني للإيقاف", "voice_cont", true);
         toggle("كتم صوت البيب أثناء الإملاء", "بيكتم صوت الوسائط والإشعارات وقت الإملاء بس ويرجّعهم بعد الإيقاف", "voice_mute_beep", true);
         toggle("تفضيل التعرف بدون إنترنت", "لو حزمة اللغة منزّلة على جهازك. مش مضمون في كل الأجهزة.", "voice_offline", false);
-        note("🎤 جنب المسافة. التعرف على الكلام بتعمله خدمة الكلام اللي في تليفونك (غالباً Google) مش كيبورد جوبا، وقد تستخدم الإنترنت حسب الجهاز واللغة. كيبورد جوبا نفسه مفيهوش إنترنت وما بيسجّلش ولا بيخزّن صوتك. الجودة والعربي المصري بيعتمدوا على الخدمة دي. وبيتوقف في خانات كلمات السر.");
+        note("🎤 جنب المسافة. التعرف على الكلام بتعمله خدمة الكلام اللي في تليفونك (غالباً Google) مش كيبورد جوبا، وقد تستخدم الإنترنت حسب الجهاز واللغة. كيبورد جوبا نفسه مابيسجّلش ولا بيخزّن صوتك، والنت اللي عنده مستخدمة للتحديث بس. الجودة والعربي المصري بيعتمدوا على الخدمة دي. وبيتوقف في خانات كلمات السر.");
 
         // feedback
         header("٦) الاهتزاز والصوت");
@@ -466,8 +467,9 @@ public class SettingsActivity extends Activity {
             .setPositiveButton("تمام", null).show());
 
         header("عن التطبيق");
+        rowCard("التحديثات", "الإصدار الحالي " + verName() + " • دوس عشان تتأكد لو فيه نسخة أحدث", v -> checkUpdates(true));
         rowCard("التشخيص", "تقرير محلي: إصدار التطبيق والجهاز، الأذونات، أسماء الإعدادات وأنواعها من غير قيم، سطور آخر تصدير واستيراد، وآخر كراش. من غير نصوصك ولا مسارات ملفات. تبعته إنت بنفسك لو حصلت مشكلة.", v -> startActivity(new android.content.Intent(this, DiagActivity.class)));
-        rowCard("الخصوصية", "التطبيق مفيهوش صلاحية إنترنت أصلاً. كل بياناتك (المنسوخ، الكلمات، الاختصارات) محفوظة جوه التطبيق على جهازك وغير مشفرة، ومش بتتعمل لها نسخة احتياطية سحابية. لو مسحت التطبيق بتضيع.", null);
+        rowCard("الخصوصية", "النت بتستخدم لحاجة واحدة بس: إن التطبيق يعرف لو فيه نسخة أحدث وينزّلها. الاتصال بيحصل مع api.github.com (السؤال) وgithub.com (تنزيل الملف)، مرة واحدة كل ما تفتح التطبيق، ومش بيتبعت معاه أي حاجة عنك ولا أي حرف من اللي بتكتبه.\n\nكل بياناتك (المنسوخ، الكلمات، الاختصارات) محفوظة جوه التطبيق على جهازك وغير مشفرة، ومش بتتعمل لها نسخة احتياطية سحابية. لو مسحت التطبيق بتضيع.", null);
         rowCard("اللي لسه مش موجود (نسخ جاية)", "الكتابة بالسحب (glide) • تصحيح تلقائي وتوقع الكلمة الجاية بذكاء • ملصقات من مكتبات ضخمة زي تيليجرام (اللي عندنا ٤٠ ملصق متحرك جوه التطبيق) • كتابة صينية بخط اليد • ألوان خلفيات صور • مزامنة بين الأجهزة.", null);
         rowCard("قواميس الاقتراح", "قوائم الكلمات الشائعة مأخوذة من حزمة wordfreq (بيانات CC BY-SA 4.0) والصيني من jieba وpypinyin (MIT).", null);
         rowCard("كيبورد جوبا 2.36", "لم يُجرَّب على جهاز حقيقي قبل التسليم، فلو لقيت مشكلة قولّي.", null);
@@ -479,6 +481,45 @@ public class SettingsActivity extends Activity {
         View pad = new View(this);
         col.addView(pad, new LinearLayout.LayoutParams(1, dp(40)));
     }
+    private String verName() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Throwable t) { return "?"; }
+    }
+
+    /** v2.39: one quiet check per launch, and a louder one when the person asks for it. */
+    private void checkUpdates(final boolean manual) {
+        if (!manual) {
+            if (Updater.alreadyChecked()) return;
+            Updater.markChecked();
+        }
+        new Thread(() -> {
+            final Updater.Offer o;
+            try { o = Updater.check(this); }
+            catch (Throwable t) { return; }   // v2.39: an update check must never take the app down
+            runOnUiThread(() -> {
+                if (o != null) showUpdateOffer(o);
+                else if (manual) {
+                    String why = Updater.lastProblem;
+                    toast("current".equals(why) ? "إنت على آخر نسخة" : "مش قادر أتأكد من التحديث دلوقتي");
+                }
+            });
+        }).start();
+    }
+
+    private void showUpdateOffer(final Updater.Offer o) {
+        if (isFinishing()) return;
+        new MaterialAlertDialogBuilder(this)
+            .setTitle("فيه نسخة أحدث: " + o.versionName)
+            .setMessage(Updater.offerMessage(o))
+            .setPositiveButton("نزّل وثبّت", (d, w) -> {
+                toast("بينزّل التحديث...");
+                Updater.downloadAndInstall(this, o, () -> toast("مش عارف أنزّل التحديث دلوقتي"));
+            })
+            .setNegativeButton("مش دلوقتي", null)
+            .show();
+    }
+
     private int retIdx(long[] ret) {
         for (int i = 0; i < ret.length; i++) if (ret[i] == Prefs.retentionMs(this)) return i;
         return 0;
@@ -632,7 +673,7 @@ public class SettingsActivity extends Activity {
         if (android.os.Build.VERSION.SDK_INT >= 33 && !Reminder.canPost(this)) {
             new MaterialAlertDialogBuilder(this)
                 .setTitle("تذكير شهري بالنسخة الاحتياطية")
-                .setMessage("عشان أقدر أفكّرك مرة كل شهر إنك تعمل نسخة كاملة، التطبيق محتاج إذن الإشعارات. الإشعار بيطلع من التطبيق نفسه على جهازك، ومفيش إنترنت ولا سيرفر في الموضوع. لو مش عايز، النسخة الكاملة شغالة عادي وانت اللي هتفتحها بنفسك.")
+                .setMessage("عشان أقدر أفكّرك مرة كل شهر إنك تعمل نسخة كاملة، التطبيق محتاج إذن الإشعارات. الإشعار بيطلع من التطبيق نفسه على جهازك، ومفيش سيرفر في الموضوع. لو مش عايز، النسخة الكاملة شغالة عادي وانت اللي هتفتحها بنفسك.")
                 .setPositiveButton("اسمح بالإشعارات", (d, w) -> {
                     try { requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, RQ_NOTIF); }
                     catch (Throwable ignored) { }

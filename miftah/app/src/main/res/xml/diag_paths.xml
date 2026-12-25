@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- v2.36: the only file shareable through FileProvider is the diagnostics report itself. -->
+<!-- v2.36: the diagnostics report. v2.39: the downloaded update, which the system installer reads. -->
 <paths>
     <files-path name="diag" path="diag.txt" />
+    <cache-path name="updates" path="updates/" />
 </paths>
