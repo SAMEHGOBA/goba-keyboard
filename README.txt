@@ -1,17 +1,15 @@
-Goba Keyboard (com.miftah.keyboard) - source only, version 2.39 (versionCode 50)
-APK of this source: sha256 b5246a14d123af409a08154c93424beeb4f923ca8377f0bb532e9d3ca0d9ffc0
+Goba Keyboard (com.miftah.keyboard) - source only, version 2.40 (versionCode 51)
+APK of this source: sha256 ca13e26431660bb6941436e7703df53c6fa90394faad40e7130fe112911aadc4
 
-2.39 adds the in-app updater and the two permissions it needs:
-  INTERNET                 one GET to api.github.com/repos/SAMEHGOBA/goba-keyboard/releases/latest
-                           and one download from github.com. Nothing about the person is sent.
-  REQUEST_INSTALL_PACKAGES so the system installer can be handed the downloaded APK.
-The privacy text in the app was changed in the same build to say exactly that.
-
-Updater rules (ReleaseBody.java): a bare 'versionCode: N' line only; no line, an unparseable
-value, or two different numbers all mean say nothing; equal or lower means say nothing.
+2.40 is one change: the clipboard panel stays open until he closes it.
+  KeyboardService: picking an entry never closed the panel (commitRaw only calls
+  commitText). It closed because onStartInputView() called showPanel(0) whenever the app restarted
+  its input connection - which is exactly what a login form does when it jumps username -> password.
+  Now a pick marks the panel sticky, and an input restart inside the same app within 15s of a pick
+  restores the panel instead of the keyboard. It is cleared by the ABC chip, by tapping the toolbar
+  clipboard key again (it is now a toggle), and by any field he taps later himself.
+  Paste behaviour is unchanged: the same commitText call. Nothing else in the build was touched.
 
 Tests (plain JVM, all pass):
-  tests/ReleaseBodyTest.java  the parsing rules
-  tests/ReleaseInfoTest.java  the whole decision on real-shaped GitHub JSON
-  tests/LiveCheck.java        run it against a live payload: java -cp out LiveCheck live.json 50
   tests/PortableTest.java, tests/DiagFmtTest.java, tests/LayoutCheck.java
+  tests/ReleaseBodyTest.java, tests/ReleaseInfoTest.java (updater, unchanged from 2.39)

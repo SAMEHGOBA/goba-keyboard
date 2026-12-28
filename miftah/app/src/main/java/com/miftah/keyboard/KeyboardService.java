@@ -72,6 +72,15 @@ public class KeyboardService extends InputMethodService implements KeyboardView.
     private ClipboardManager cm;
     private float d;
     private int panel = 0;
+    // v2.40: the clipboard panel stays open after a pick, and across the app restarting its
+    // input connection (username -> password), until Sam closes it with ABC or by tapping 📋.
+    private boolean clipSticky = false;
+    private long clipStickyAt = 0;
+    private long clipPickAt = 0;
+    private String clipStickyPkg = "";
+    private TextView clipTool;
+    private static final long CLIP_STICKY_MS = 5 * 60 * 1000L;
+    private static final long CLIP_PICK_MS = 15 * 1000L;
     private final ClipboardManager.OnPrimaryClipChangedListener clipListener = this::captureClip;
 
     static KeyboardService INSTANCE;
@@ -135,7 +144,7 @@ public class KeyboardService extends InputMethodService implements KeyboardView.
         addTool("نسخ", 11, v -> doEdit(android.R.id.copy));
         addTool("قص", 11, v -> doEdit(android.R.id.cut));
         addTool("لصق", 11, v -> doEdit(android.R.id.paste));
-        addTool("📋", 19, v -> showPanel(2));
+        clipTool = addTool("📋", 19, v -> showPanel(panel == 2 ? 0 : 2)); // v2.40: tap it again to close
         addTool("✨", 19, v -> toggleFancy(true));
         addTool("✋", 19, v -> cycleOneHand());
         addTool("↕", 19, v -> showPanel(3));
@@ -175,9 +184,9 @@ public class KeyboardService extends InputMethodService implements KeyboardView.
             @Override public void sendSticker(String id) { sendStickerFile(id); }
         }, theme);
         clipPanel = new ClipPanel(this, new ClipPanel.Host() {
-            @Override public void commit(String s) { commitRaw(s); }
+            @Override public void commit(String s) { clipPicked(); commitRaw(s); }
             @Override public void back() { showPanel(0); }
-            @Override public void commitImage(File f) { sendImageFile(f); }
+            @Override public void commitImage(File f) { clipPicked(); sendImageFile(f); }
             @Override public void addImages() { openAddImages(); }
         }, theme);
         content.addView(emojiPanel, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) (250 * d)));
@@ -361,8 +370,25 @@ public class KeyboardService extends InputMethodService implements KeyboardView.
         }
     }
 
-    private void showPanel(int p) {
+    /** v2.40: he took something out of the clipboard, so the app may now move focus by itself. */
+    private void clipPicked() {
+        clipPickAt = System.currentTimeMillis();
+        clipStickyAt = clipPickAt;
+    }
+
+    private void showPanel(int p) { showPanel(p, false); }
+
+    private void showPanel(int p, boolean restore) {
         panel = p;
+        // v2.40: opening the clipboard makes it stick; only he closes it
+        if (p == 2) {
+            clipSticky = true;
+            clipStickyAt = System.currentTimeMillis();
+            EditorInfo ei = getCurrentInputEditorInfo();
+            clipStickyPkg = ei == null || ei.packageName == null ? "" : ei.packageName;
+        } else if (p == 0) {
+            clipSticky = false;
+        }
         int h = Math.max(kb.getHeight(), (int) (230 * d));
         if (p == 3) buildResizePanelIfNeeded();
         if (p != 0) {
@@ -374,9 +400,11 @@ public class KeyboardService extends InputMethodService implements KeyboardView.
         if (symStrip != null) symStrip.setVisibility(p == 0 && symBox != null && symBox.getChildCount() > 0 ? View.VISIBLE : View.GONE);
         emojiPanel.setVisibility(p == 1 ? View.VISIBLE : View.GONE);
         clipPanel.setVisibility(p == 2 ? View.VISIBLE : View.GONE);
+        if (clipTool != null) clipTool.setTextColor(p == 2 ? theme.accent : theme.text); // v2.40: shows it is open
         if (resizePanel != null) resizePanel.setVisibility(p == 3 ? View.VISIBLE : View.GONE);
-        if (p == 2) { clipPanel.exitSearch(); clipPanel.reload(); } // v2.24: fresh field each time the panel opens
-        if (p != 2 && clipPanel != null) clipPanel.exitSearch();
+        // v2.24: fresh field each time the panel opens; v2.40: a restore keeps the search and the list as they were
+        if (p == 2) { if (!restore) clipPanel.exitSearch(); clipPanel.reload(); }
+        else if (clipPanel != null) clipPanel.exitSearch();
         if (p == 1) emojiPanel.refreshRecent();
         if (p != 1 && emojiPanel != null) emojiPanel.exitSearch();
         if (p != 0) { // v2.22: the panel rises in instead of appearing
@@ -545,7 +573,14 @@ public class KeyboardService extends InputMethodService implements KeyboardView.
         composing = ""; candidates = new ArrayList<>(); suggestions = new ArrayList<>();
         kb.setSelectMode(false); updateSelectBtn();
         kb.backToLetters();
-        showPanel(0);
+        // v2.40: keep the clipboard panel up across an input restart, but only right after a pick,
+        // because that is when the app itself jumps to the next field (username -> password).
+        // Same app, and only for a few minutes, so it never turns up later in another app,
+        // and a field he taps himself later still gets the normal keyboard.
+        boolean keepClip = clipSticky && System.currentTimeMillis() - clipStickyAt < CLIP_STICKY_MS
+                && System.currentTimeMillis() - clipPickAt < CLIP_PICK_MS
+                && clipStickyPkg.equals(info.packageName == null ? "" : info.packageName);
+        showPanel(keepClip ? 2 : 0, keepClip);
         kb.setEnterLabel(enterLabelFor(info));
         Store.get(this).purge(Prefs.retentionMs(this));
         if (lastClipText.isEmpty()) { lastClipText = Prefs.sp(this).getString("last_clip_chip", ""); dismissedClip = Prefs.sp(this).getString("dismissed_clip", ""); }
